@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fdf2f4">
+<title>jeet & anvi · table games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #fdf2f4;
+  --blush: #f8d7dc;
+  --rose: #e8a5ae;
+  --wine: #7a2838;
+  --ink: #2b1216;
+  --gold: #c9985a;
+  --sage: #a8b89a;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  overscroll-behavior: none;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(232,165,174,0.25), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(201,152,90,0.15), transparent 40%);
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.08; pointer-events: none; z-index: 1;
+}
+.app { position: relative; z-index: 2; max-width: 480px; margin: 0 auto; padding: 28px 22px 60px; }
+
+/* HOME */
+.home-header { text-align: center; margin-top: 20px; }
+.kicker {
+  font-family: 'Fraunces', serif;
+  font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--wine); font-weight: 500;
+}
+.kicker::before, .kicker::after { content: '·'; margin: 0 10px; color: var(--gold); }
+h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300; font-style: italic;
+  font-size: 54px; line-height: 0.95;
+  margin: 14px 0 6px;
+  letter-spacing: -0.02em;
+}
+h1 .amp { color: var(--rose); font-weight: 500; font-style: italic; }
+.tagline {
+  font-style: italic; font-size: 19px; color: var(--wine);
+  opacity: 0.8; margin-top: 4px;
+}
+.divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; margin: 26px 0 22px;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; max-width: 80px;
+  height: 1px; background: var(--rose); opacity: 0.5;
+}
+.divider svg { width: 14px; height: 14px; color: var(--rose); }
+.prompt {
+  text-align: center; font-family: 'Fraunces', serif;
+  font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink); opacity: 0.6; margin-bottom: 18px;
+}
+
+.games { display: flex; flex-direction: column; gap: 14px; }
+.game-card {
+  background: #fff;
+  border: 1px solid rgba(122,40,56,0.12);
+  border-radius: 18px;
+  padding: 20px 22px;
+  display: flex; align-items: center; gap: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 0 rgba(122,40,56,0.06), 0 10px 30px -18px rgba(122,40,56,0.25);
+  position: relative; overflow: hidden;
+}
+.game-card:active { transform: scale(0.98); }
+.game-card .num {
+  font-family: 'Fraunces', serif;
+  font-style: italic; font-size: 34px;
+  color: var(--rose); font-weight: 300;
+  min-width: 34px;
+}
+.game-card .meta { flex: 1; }
+.game-card .title {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  font-weight: 500; line-height: 1.1;
+}
+.game-card .title em { font-style: italic; color: var(--wine); }
+.game-card .sub {
+  font-size: 14px; color: var(--ink); opacity: 0.55;
+  margin-top: 2px; font-style: italic;
+}
+.game-card .arrow {
+  color: var(--rose); font-size: 24px;
+  font-family: 'Fraunces', serif;
+}
+
+.footer-note {
+  text-align: center; margin-top: 40px;
+  font-style: italic; font-size: 14px;
+  color: var(--wine); opacity: 0.5;
+}
+
+/* GAME SCREENS */
+.screen { display: none; animation: fadeIn 0.4s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.back {
+  background: none; border: none;
+  font-family: 'Fraunces', serif; font-style: italic;
+  color: var(--wine); font-size: 15px;
+  padding: 8px 0; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.game-header { text-align: center; margin: 20px 0 28px; }
+.game-header .kicker { font-size: 10px; }
+.game-header h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300; font-style: italic;
+  font-size: 38px; line-height: 1;
+  margin: 10px 0 4px;
+}
+.game-header p {
+  font-style: italic; color: var(--wine);
+  opacity: 0.7; font-size: 16px; margin: 0;
+}
+
+/* Player select */
+.player-select { display: flex; gap: 12px; margin-bottom: 24px; }
+.player-btn {
+  flex: 1; padding: 14px 10px;
+  background: #fff; border: 1.5px solid var(--rose);
+  border-radius: 14px;
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 20px; color: var(--wine);
+  cursor: pointer; transition: all 0.2s;
+}
+.player-btn.active {
+  background: var(--wine); color: var(--cream);
+  border-color: var(--wine);
+}
+
+/* Question card */
+.q-card {
+  background: #fff;
+  border: 1px solid rgba(122,40,56,0.12);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 10px 40px -20px rgba(122,40,56,0.3);
+  margin-bottom: 18px;
+}
+.q-counter {
+  font-family: 'Fraunces', serif;
+  font-size: 11px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold);
+  text-align: center; margin-bottom: 12px;
+}
+.q-text {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; line-height: 1.25;
+  text-align: center; font-weight: 300;
+  margin-bottom: 22px;
+}
+.q-text em { font-style: italic; color: var(--wine); }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  padding: 14px 18px;
+  background: var(--cream);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--ink);
+  text-align: left; cursor: pointer;
+  transition: all 0.2s;
+}
+.option:active { transform: scale(0.98); }
+.option.correct {
+  background: #e8f0e0; border-color: var(--sage);
+  color: #2d4a1f;
+}
+.option.wrong {
+  background: #f8dcdc; border-color: #c95a5a;
+  color: #7a2828;
+}
+.option.disabled { pointer-events: none; opacity: 0.6; }
+.option.disabled.correct, .option.disabled.wrong { opacity: 1; }
+
+.feedback {
+  text-align: center; font-style: italic;
+  font-size: 18px; color: var(--wine);
+  margin: 16px 0; min-height: 24px;
+}
+.next-btn, .primary-btn {
+  width: 100%; padding: 16px;
+  background: var(--wine); color: var(--cream);
+  border: none; border-radius: 14px;
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 19px; cursor: pointer;
+  transition: transform 0.15s;
+}
+.next-btn:active, .primary-btn:active { transform: scale(0.98); }
+.next-btn:disabled { opacity: 0.3; pointer-events: none; }
+
+/* Score */
+.score-row {
+  display: flex; justify-content: space-around;
+  background: #fff; border-radius: 14px;
+  padding: 14px; margin-bottom: 18px;
+  border: 1px solid rgba(122,40,56,0.1);
+}
+.score-item { text-align: center; }
+.score-item .name {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 14px; color: var(--wine);
+}
+.score-item .val {
+  font-family: 'Fraunces', serif;
+  font-size: 30px; font-weight: 300;
+  color: var(--ink); line-height: 1;
+}
+
+/* Results */
+.result-card {
+  background: #fff; border-radius: 20px;
+  padding: 34px 24px; text-align: center;
+  border: 1px solid rgba(122,40,56,0.12);
+  box-shadow: 0 10px 40px -20px rgba(122,40,56,0.3);
+}
+.result-card h3 {
+  font-family: 'Fraunces', serif;
+  font-style: italic; font-weight: 300;
+  font-size: 34px; margin: 0 0 6px;
+}
+.result-card .score-big {
+  font-family: 'Fraunces', serif;
+  font-size: 72px; font-weight: 300;
+  color: var(--wine); line-height: 1;
+  margin: 14px 0;
+}
+.result-card .verdict {
+  font-style: italic; font-size: 19px;
+  color: var(--ink); opacity: 0.8;
+  margin-bottom: 22px;
+}
+
+/* Would You Rather */
+.wyr-options { display: flex; flex-direction: column; gap: 14px; }
+.wyr-btn {
+  padding: 24px 20px;
+  background: #fff;
+  border: 1.5px solid var(--rose);
+  border-radius: 18px;
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-style: italic;
+  color: var(--ink); cursor: pointer;
+  text-align: center; line-height: 1.3;
+  transition: all 0.2s;
+}
+.wyr-btn:active { transform: scale(0.97); }
+.wyr-btn.selected {
+  background: var(--wine); color: var(--cream);
+  border-color: var(--wine);
+}
+.wyr-or {
+  text-align: center;
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 16px; color: var(--gold);
+  letter-spacing: 0.2em;
+}
+
+/* Truth or Dare */
+.td-choice { display: flex; gap: 12px; margin-bottom: 20px; }
+.td-choice button {
+  flex: 1; padding: 18px;
+  border-radius: 14px; border: 1.5px solid var(--rose);
+  background: #fff;
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 20px; color: var(--wine);
+  cursor: pointer;
+}
+.td-choice button.active {
+  background: var(--wine); color: var(--cream);
+  border-color: var(--wine);
+}
+.td-card {
+  background: #fff; border-radius: 18px;
+  padding: 36px 24px; min-height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 22px; line-height: 1.35;
+  border: 1px solid rgba(122,40,56,0.12);
+  margin-bottom: 16px;
+}
+
+/* Memory game */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px; margin-bottom: 16px;
+}
+.mem-card {
+  aspect-ratio: 3/4;
+  background: var(--wine);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 26px;
+  color: var(--cream);
+  cursor: pointer; user-select: none;
+  transition: all 0.3s;
+}
+.mem-card.flipped {
+  background: var(--cream);
+  border: 1.5px solid var(--rose);
+  transform: rotateY(0);
+}
+.mem-card.matched {
+  background: var(--blush);
+  border: 1.5px solid var(--sage);
+  pointer-events: none;
+}
+.mem-stats {
+  text-align: center; font-style: italic;
+  color: var(--wine); margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HOME -->
+  <div id="home" class="screen active">
+    <div class="home-header">
+      <div class="kicker">For the Table</div>
+      <h1>jeet <span class="amp">&</span><br><em>anvi</em></h1>
+      <div class="tagline">while we wait for the food</div>
+    </div>
+    <div class="divider">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg>
+    </div>
+    <div class="prompt">pick a game</div>
+    <div class="games">
+      <div class="game-card" onclick="show('trivia')">
+        <div class="num">I</div>
+        <div class="meta">
+          <div class="title">Who Knows <em>More?</em></div>
+          <div class="sub">trivia face-off</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="game-card" onclick="show('guess-anvi')">
+        <div class="num">II</div>
+        <div class="meta">
+          <div class="title">Guess <em>Anvi</em></div>
+          <div class="sub">jeet, how well do you know her?</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="game-card" onclick="show('guess-jeet')">
+        <div class="num">III</div>
+        <div class="meta">
+          <div class="title">Guess <em>Jeet</em></div>
+          <div class="sub">anvi's turn</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="game-card" onclick="show('wyr')">
+        <div class="num">IV</div>
+        <div class="meta">
+          <div class="title">Would You <em>Rather</em></div>
+          <div class="sub">impossible choices</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="game-card" onclick="show('td')">
+        <div class="num">V</div>
+        <div class="meta">
+          <div class="title">Truth or <em>Dare</em></div>
+          <div class="sub">date edition</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="game-card" onclick="show('memory')">
+        <div class="num">VI</div>
+        <div class="meta">
+          <div class="title">Memory <em>Match</em></div>
+          <div class="sub">flip & find pairs</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="game-card" onclick="show('us')">
+        <div class="num">VII</div>
+        <div class="meta">
+          <div class="title">How Well Do <em>We</em> Agree?</div>
+          <div class="sub">both answer, see if you match</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </div>
+    <div class="footer-note">made with ♡ for a. — by j.</div>
+  </div>
+
+  <!-- TRIVIA -->
+  <div id="trivia" class="screen">
+    <button class="back" onclick="show('home')">← back</button>
+    <div class="game-header">
+      <div class="kicker">Game One</div>
+      <h2>Who Knows More?</h2>
+      <p>general trivia, 8 rounds</p>
+    </div>
+    <div id="trivia-setup">
+      <div class="prompt">who's answering?</div>
+      <div class="player-select">
+        <button class="player-btn" onclick="setTriviaPlayer('jeet')">jeet</button>
+        <button class="player-btn" onclick="setTriviaPlayer('anvi')">anvi</button>
+      </div>
+      <div class="score-row">
+        <div class="score-item"><div class="name">jeet</div><div class="val" id="score-j">0</div></div>
+        <div class="score-item"><div class="name">anvi</div><div class="val" id="score-a">0</div></div>
+      </div>
+      <button class="primary-btn" id="trivia-start" onclick="startTrivia()" disabled>begin round</button>
+    </div>
+    <div id="trivia-game" style="display:none;">
+      <div class="q-card">
+        <div class="q-counter" id="tq-counter">Question 1 of 5</div>
+        <div class="q-text" id="tq-text"></div>
+        <div class="options" id="tq-options"></div>
+      </div>
+      <div class="feedback" id="tq-feedback"></div>
+      <button class="next-btn" id="tq-next" onclick="nextTrivia()" disabled>next</button>
+    </div>
+    <div id="trivia-result" style="display:none;">
+      <div class="result-card">
+        <div class="kicker">Round Complete</div>
+        <h3 id="tr-name"></h3>
+        <div class="score-big" id="tr-score"></div>
+        <div class="verdict" id="tr-verdict"></div>
+        <button class="primary-btn" onclick="resetTrivia()">play again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUESS ANVI -->
+  <div id="guess-anvi" class="screen">
+    <button class="back" onclick="show('home')">← back</button>
+    <div class="game-header">
+      <div class="kicker">Game Two</div>
+      <h2>Guess Anvi</h2>
+      <p>jeet picks what he thinks she'd prefer</p>
+    </div>
+    <div id="ga-game"></div>
+  </div>
+
+  <!-- GUESS JEET -->
+  <div id="guess-jeet" class="screen">
+    <button class="back" onclick="show('home')">← back</button>
+    <div class="game-header">
+      <div class="kicker">Game Three</div>
+      <h2>Guess Jeet</h2>
+      <p>anvi picks what she thinks he'd prefer</p>
+    </div>
+    <div id="gj-game"></div>
+  </div>
+
+  <!-- WOULD YOU RATHER -->
+  <div id="wyr" class="screen">
+    <button class="back" onclick="show('home')">← back</button>
+    <div class="game-header">
+      <div class="kicker">Game Four</div>
+      <h2>Would You Rather</h2>
+      <p>no right answers</p>
+    </div>
+    <div id="wyr-game"></div>
+  </div>
+
+  <!-- TRUTH OR DARE -->
+  <div id="td" class="screen">
+    <button class="back" onclick="show('home')">← back</button>
+    <div class="game-header">
+      <div class="kicker">Game Five</div>
+      <h2>Truth or Dare</h2>
+      <p>keep it sweet (or don't)</p>
+    </div>
+    <div class="td-choice">
+      <button id="td-truth" onclick="drawTD('truth')">truth</button>
+      <button id="td-dare" onclick="drawTD('dare')">dare</button>
+    </div>
+    <div class="td-card" id="td-card">pick one above</div>
+    <button class="primary-btn" onclick="drawTDAgain()">draw again</button>
+  </div>
+
+  <!-- MEMORY -->
+  <div id="memory" class="screen">
+    <button class="back" onclick="show('home')">← back</button>
+    <div class="game-header">
+      <div class="kicker">Game Six</div>
+      <h2>Memory Match</h2>
+      <p>find all the pairs</p>
+    </div>
+    <div class="mem-stats" id="mem-stats">moves: 0</div>
+    <div class="memory-grid" id="mem-grid"></div>
+    <button class="primary-btn" onclick="resetMemory()">shuffle</button>
+  </div>
+
+  <!-- US -->
+  <div id="us" class="screen">
+    <button class="back" onclick="show('home')">← back</button>
+    <div class="game-header">
+      <div class="kicker">Game Seven</div>
+      <h2>Do We Agree?</h2>
+      <p>pass the phone — both answer, then reveal</p>
+    </div>
+    <div id="us-game"></div>
+  </div>
+
+</div>
+
+<script>
+// ---------- Navigation ----------
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'guess-anvi') initGuess('anvi');
+  if (id === 'guess-jeet') initGuess('jeet');
+  if (id === 'wyr') initWYR();
+  if (id === 'memory') resetMemory();
+  if (id === 'us') initUs();
+  if (id === 'td') resetTD();
+}
+
+// ---------- TRIVIA ----------
+const triviaQs = [
+  { q: "What's the capital of Australia?", opts: ["Sydney", "Canberra", "Melbourne", "Perth"], a: 1 },
+  { q: "Which planet has the most moons?", opts: ["Jupiter", "Saturn", "Uranus", "Neptune"], a: 1 },
+  { q: "Who painted The Starry Night?", opts: ["Monet", "Picasso", "Van Gogh", "Dalí"], a: 2 },
+  { q: "What year did the Titanic sink?", opts: ["1910", "1912", "1915", "1918"], a: 1 },
+  { q: "What's the largest ocean?", opts: ["Atlantic", "Indian", "Arctic", "Pacific"], a: 3 },
+  { q: "Which country invented pasta?", opts: ["Italy", "China", "Greece", "France"], a: 1 },
+  { q: "How many hearts does an octopus have?", opts: ["1", "2", "3", "4"], a: 2 },
+  { q: "What language has the most native speakers?", opts: ["English", "Spanish", "Mandarin", "Hindi"], a: 2 },
+  { q: "What's the smallest country in the world?", opts: ["Monaco", "Vatican City", "San Marino", "Liechtenstein"], a: 1 },
+  { q: "Who wrote Pride and Prejudice?", opts: ["Brontë", "Austen", "Eliot", "Woolf"], a: 1 },
+  { q: "What's the hardest natural substance?", opts: ["Gold", "Iron", "Diamond", "Quartz"], a: 2 },
+  { q: "How many bones in the adult human body?", opts: ["186", "206", "226", "246"], a: 1 },
+  { q: "What's the main ingredient in guacamole?", opts: ["Tomato", "Avocado", "Pepper", "Lime"], a: 1 },
+  { q: "Which is the longest river?", opts: ["Amazon", "Nile", "Yangtze", "Mississippi"], a: 1 },
+  { q: "Who directed Inception?", opts: ["Spielberg", "Nolan", "Scorsese", "Fincher"], a: 1 },
+  { q: "What gas do plants absorb?", opts: ["Oxygen", "Nitrogen", "CO₂", "Hydrogen"], a: 2 },
+];
+let tState = { player: null, idx: 0, score: 0, qs: [], scores: { jeet: 0, anvi: 0 } };
+
+function setTriviaPlayer(p) {
+  tState.player = p;
+  document.querySelectorAll('#trivia-setup .player-btn').forEach((b, i) => {
+    b.classList.toggle('active', (i === 0 && p === 'jeet') || (i === 1 && p === 'anvi'));
+  });
+  document.getElementById('trivia-start').disabled = false;
+}
+function shuffle(a) { return [...a].sort(() => Math.random() - 0.5); }
+function startTrivia() {
+  tState.idx = 0; tState.score = 0;
+  tState.qs = shuffle(triviaQs).slice(0, 5);
+  document.getElementById('trivia-setup').style.display = 'none';
+  document.getElementById('trivia-game').style.display = 'block';
+  renderTrivia();
+}
+function renderTrivia() {
+  const q = tState.qs[tState.idx];
+  document.getElementById('tq-counter').textContent = `Question ${tState.idx + 1} of 5`;
+  document.getElementById('tq-text').textContent = q.q;
+  const opts = document.getElementById('tq-options');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'option';
+    b.textContent = opt;
+    b.onclick = () => answerTrivia(i, b);
+    opts.appendChild(b);
+  });
+  document.getElementById('tq-feedback').textContent = '';
+  document.getElementById('tq-next').disabled = true;
+  document.getElementById('tq-next').textContent = tState.idx === 4 ? 'see result' : 'next';
+}
+function answerTrivia(i, btn) {
+  const q = tState.qs[tState.idx];
+  document.querySelectorAll('#tq-options .option').forEach(b => b.classList.add('disabled'));
+  if (i === q.a) {
+    btn.classList.add('correct');
+    tState.score++;
+    document.getElementById('tq-feedback').textContent = 'correct ♡';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('#tq-options .option')[q.a].classList.add('correct');
+    document.getElementById('tq-feedback').textContent = 'not quite';
+  }
+  document.getElementById('tq-next').disabled = false;
+}
+function nextTrivia() {
+  tState.idx++;
+  if (tState.idx >= 5) {
+    tState.scores[tState.player] = tState.score;
+    document.getElementById('trivia-game').style.display = 'none';
+    document.getElementById('trivia-result').style.display = 'block';
+    document.getElementById('tr-name').textContent = tState.player === 'jeet' ? 'jeet, you scored' : 'anvi, you scored';
+    document.getElementById('tr-score').textContent = `${tState.score}/5`;
+    const verdicts = ['better luck next round', 'not bad', 'solid', 'really good', 'nearly perfect', 'flawless ♡'];
+    document.getElementById('tr-verdict').textContent = verdicts[tState.score];
+  } else {
+    renderTrivia();
+  }
+}
+function resetTrivia() {
+  document.getElementById('trivia-result').style.display = 'none';
+  document.getElementById('trivia-setup').style.display = 'block';
+  document.getElementById('score-j').textContent = tState.scores.jeet;
+  document.getElementById('score-a').textContent = tState.scores.anvi;
+  document.querySelectorAll('#trivia-setup .player-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('trivia-start').disabled = true;
+  tState.player = null;
+}
+
+// ---------- GUESS GAMES ----------
+// Jeet guessing Anvi's preferences
+const anviQs = [
+  { q: "Anvi's dream vacation?", opts: ["Maldives beaches", "Paris cafés", "Tokyo streets", "Swiss Alps"] },
+  { q: "Her perfect hotel vibe?", opts: ["Boutique & cozy", "Five-star luxe", "Beachfront villa", "Mountain cabin"] },
+  { q: "Makeup must-have?", opts: ["Lip tint", "Mascara", "Blush", "Highlighter"] },
+  { q: "Ideal bedroom aesthetic?", opts: ["Minimal & white", "Boho & warm", "Dark academia", "Soft pastels"] },
+  { q: "Her dream dog?", opts: ["Golden retriever", "French bulldog", "Corgi", "Husky"] },
+  { q: "Favorite cuisine?", opts: ["Italian", "Japanese", "Thai", "Indian"] },
+  { q: "Perfect Sunday morning?", opts: ["Brunch out", "Sleeping in", "Long walk", "Reading in bed"] },
+  { q: "Her coffee order?", opts: ["Iced latte", "Cappuccino", "Matcha", "Hot chocolate"] },
+  { q: "Favorite way to spend a rainy day?", opts: ["Movie marathon", "Bake something", "Curl up & read", "Nap"] },
+  { q: "Dream date night?", opts: ["Fancy dinner", "Stargazing", "Concert", "Cooking together"] },
+  { q: "Her go-to dessert?", opts: ["Chocolate cake", "Ice cream", "Tiramisu", "Cheesecake"] },
+  { q: "Favorite season?", opts: ["Spring", "Summer", "Fall", "Winter"] },
+];
+const jeetQs = [
+  { q: "Jeet's favorite tennis player?", opts: ["Federer", "Nadal", "Djokovic", "Alcaraz"] },
+  { q: "His perfect bedroom setup?", opts: ["Clean & minimal", "Cozy with books", "Tech-heavy", "Plants everywhere"] },
+  { q: "Dream meal?", opts: ["Butter chicken", "Sushi", "Pizza", "Steak"] },
+  { q: "Favorite coding language?", opts: ["Python", "Go", "Rust", "C++"] },
+  { q: "His ideal weekend?", opts: ["Building a project", "Watching sports", "Date day", "Exploring a new spot"] },
+  { q: "Go-to coffee shop order?", opts: ["Black coffee", "Latte", "Cold brew", "Espresso"] },
+  { q: "Dream car?", opts: ["Porsche 911", "Tesla", "Classic Mustang", "Range Rover"] },
+  { q: "Favorite genre of music?", opts: ["Hip hop", "Indie", "Classical", "Lo-fi"] },
+  { q: "Pick-me-up snack?", opts: ["Chips", "Chocolate", "Fruit", "Nuts"] },
+  { q: "Ideal vacation?", opts: ["Tokyo", "Swiss Alps", "Goa beach", "NYC"] },
+  { q: "Favorite sport to watch?", opts: ["Tennis", "Cricket", "F1", "Basketball"] },
+  { q: "Dream dinner guest?", opts: ["Einstein", "Federer", "Yann LeCun", "A grandparent"] },
+];
+
+function initGuess(who) {
+  const qs = shuffle(who === 'anvi' ? anviQs : jeetQs).slice(0, 6);
+  const container = document.getElementById(who === 'anvi' ? 'ga-game' : 'gj-game');
+  let idx = 0;
+  let picks = [];
+
+  function render() {
+    if (idx >= qs.length) { renderDone(); return; }
+    const q = qs[idx];
+    container.innerHTML = `
+      <div class="q-card">
+        <div class="q-counter">Question ${idx + 1} of ${qs.length}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="options" id="gopts"></div>
+      </div>
+      <div class="feedback" id="gfb">${who === 'anvi' ? 'check with anvi after' : 'check with jeet after'}</div>
+      <button class="next-btn" id="gnext" disabled>${idx === qs.length - 1 ? 'see picks' : 'next'}</button>
+    `;
+    const optsEl = container.querySelector('#gopts');
+    q.opts.forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.className = 'option';
+      b.textContent = opt;
+      b.onclick = () => {
+        optsEl.querySelectorAll('.option').forEach(x => { x.classList.add('disabled'); x.classList.remove('correct'); });
+        b.classList.add('correct');
+        picks[idx] = { q: q.q, pick: opt };
+        container.querySelector('#gnext').disabled = false;
+      };
+      optsEl.appendChild(b);
+    });
+    container.querySelector('#gnext').onclick = () => { idx++; render(); };
+  }
+  function renderDone() {
+    let html = '<div class="q-card"><div class="q-counter">Your Picks</div>';
+    picks.forEach((p, i) => {
+      html += `<div style="padding:10px 0;border-bottom:1px solid rgba(122,40,56,0.1);">
+        <div style="font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--wine);">${p.q}</div>
+        <div style="font-size:18px;margin-top:4px;">→ ${p.pick}</div>
+      </div>`;
+    });
+    html += `</div>
+      <div class="feedback">now ask ${who} how many you got right ♡</div>
+      <button class="primary-btn" onclick="initGuess('${who}')">play again</button>`;
+    container.innerHTML = html;
+  }
+  render();
+}
+
+// ---------- WOULD YOU RATHER ----------
+const wyrQs = [
+  ["travel the world forever", "own a perfect home"],
+  ["always have to sing instead of speak", "always have to dance while walking"],
+  ["live by the ocean", "live in the mountains"],
+  ["read minds", "be invisible"],
+  ["forever summer", "forever autumn"],
+  ["know the date you'll die", "know how you'll die"],
+  ["eat only sweet forever", "eat only savory forever"],
+  ["have free flights for life", "have free food for life"],
+  ["be fluent in every language", "play every instrument"],
+  ["live in a tiny luxe apartment", "a huge messy house"],
+  ["meet your future self", "meet your past self"],
+  ["never need sleep", "never need to eat"],
+  ["have a pet dragon", "have a pet unicorn"],
+  ["always 10 min early", "always 10 min late but with a great excuse"],
+  ["vacation in Italy every year", "a new country every year"],
+];
+function initWYR() {
+  const q = wyrQs[Math.floor(Math.random() * wyrQs.length)];
+  const c = document.getElementById('wyr-game');
+  c.innerHTML = `
+    <div class="wyr-options">
+      <button class="wyr-btn" onclick="this.classList.toggle('selected')">${q[0]}</button>
+      <div class="wyr-or">— or —</div>
+      <button class="wyr-btn" onclick="this.classList.toggle('selected')">${q[1]}</button>
+    </div>
+    <div style="height:20px;"></div>
+    <button class="primary-btn" onclick="initWYR()">new one</button>
+  `;
+}
+
+// ---------- TRUTH OR DARE ----------
+const truths = [
+  "what's your most embarrassing memory of us?",
+  "what did you think when we first met?",
+  "what's one thing you'd change about our first date?",
+  "what's a secret you've never told me?",
+  "what's your favorite memory of us so far?",
+  "what's something I do that you secretly love?",
+  "what was the moment you knew you liked me?",
+  "what's one thing you'd never admit out loud?",
+  "what's the weirdest dream you've had about me?",
+  "what's something you lied about to impress me?",
+  "what's your biggest fear about the future?",
+  "what's a compliment you've never said to me?",
+];
+const dares = [
+  "send a cute selfie to the last person you texted",
+  "post a compliment about me on your story",
+  "speak in a british accent for the next 5 minutes",
+  "let me order the rest of your meal",
+  "text your best friend something random and sweet",
+  "do your best impression of me",
+  "swap one thing from your outfit with me",
+  "sing the chorus of your favorite song (quietly)",
+  "let me pick your next meal here",
+  "show me your most recent search history",
+  "tell the server it's our anniversary (even if not)",
+  "give me a genuine 30-second compliment",
+];
+let tdMode = null;
+function resetTD() {
+  tdMode = null;
+  document.getElementById('td-card').textContent = 'pick one above';
+  document.getElementById('td-truth').classList.remove('active');
+  document.getElementById('td-dare').classList.remove('active');
+}
+function drawTD(mode) {
+  tdMode = mode;
+  document.getElementById('td-truth').classList.toggle('active', mode === 'truth');
+  document.getElementById('td-dare').classList.toggle('active', mode === 'dare');
+  const arr = mode === 'truth' ? truths : dares;
+  document.getElementById('td-card').textContent = arr[Math.floor(Math.random() * arr.length)];
+}
+function drawTDAgain() {
+  if (!tdMode) { document.getElementById('td-card').textContent = 'pick truth or dare first'; return; }
+  drawTD(tdMode);
+}
+
+// ---------- MEMORY ----------
+const memSymbols = ['♡', '✦', '❀', '☾', '✿', '♛', '☀', '♪'];
+let memState = { flipped: [], matched: 0, moves: 0, lock: false };
+function resetMemory() {
+  memState = { flipped: [], matched: 0, moves: 0, lock: false };
+  const cards = shuffle([...memSymbols, ...memSymbols]);
+  const grid = document.getElementById('mem-grid');
+  grid.innerHTML = '';
+  cards.forEach((sym, i) => {
+    const c = document.createElement('div');
+    c.className = 'mem-card';
+    c.dataset.sym = sym;
+    c.dataset.idx = i;
+    c.textContent = '';
+    c.onclick = () => flipMem(c);
+    grid.appendChild(c);
+  });
+  document.getElementById('mem-stats').textContent = 'moves: 0';
+}
+function flipMem(c) {
+  if (memState.lock) return;
+  if (c.classList.contains('flipped') || c.classList.contains('matched')) return;
+  c.classList.add('flipped');
+  c.textContent = c.dataset.sym;
+  memState.flipped.push(c);
+  if (memState.flipped.length === 2) {
+    memState.moves++;
+    document.getElementById('mem-stats').textContent = `moves: ${memState.moves}`;
+    const [a, b] = memState.flipped;
+    if (a.dataset.sym === b.dataset.sym) {
+      a.classList.add('matched'); b.classList.add('matched');
+      memState.matched++;
+      memState.flipped = [];
+      if (memState.matched === memSymbols.length) {
+        setTimeout(() => {
+          document.getElementById('mem-stats').textContent = `done in ${memState.moves} moves ♡`;
+        }, 400);
+      }
+    } else {
+      memState.lock = true;
+      setTimeout(() => {
+        a.classList.remove('flipped'); b.classList.remove('flipped');
+        a.textContent = ''; b.textContent = '';
+        memState.flipped = []; memState.lock = false;
+      }, 800);
+    }
+  }
+}
+
+// ---------- US (Do We Agree) ----------
+const usQs = [
+  "what should we name our first pet?",
+  "beach vacation or city vacation?",
+  "who's the better cook between us?",
+  "what's our song?",
+  "pizza or pasta for our last meal?",
+  "morning person or night owl (of the two of us)?",
+  "who said 'i love you' first?",
+  "favorite memory from this year together?",
+  "dream city to live in together?",
+  "which one of us is funnier?",
+  "what's the most annoying habit of the other?",
+  "who would win in an argument usually?",
+];
+function initUs() {
+  const q = usQs[Math.floor(Math.random() * usQs.length)];
+  const c = document.getElementById('us-game');
+  c.innerHTML = `
+    <div class="q-card">
+      <div class="q-counter">The Question</div>
+      <div class="q-text">${q}</div>
+      <div style="text-align:center;font-style:italic;color:var(--wine);opacity:0.7;margin-top:10px;">
+        both think of your answer, then reveal on 3
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="primary-btn" onclick="initUs()">new question</button>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
