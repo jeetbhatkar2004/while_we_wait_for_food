@@ -412,6 +412,14 @@ h1 .amp { color: var(--rose); font-weight: 500; font-style: italic; }
         </div>
         <div class="arrow">→</div>
       </div>
+      <div class="game-card" onclick="show('mrwhite')">
+        <div class="num">VIII</div>
+        <div class="meta">
+          <div class="title">Mr. <em>White</em></div>
+          <div class="sub">group game · 3+ players</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
     </div>
     <div class="footer-note">made with ♡ for a. — by j.</div>
   </div>
@@ -529,6 +537,17 @@ h1 .amp { color: var(--rose); font-weight: 500; font-style: italic; }
     <div id="us-game"></div>
   </div>
 
+  <!-- MR WHITE -->
+  <div id="mrwhite" class="screen">
+    <button class="back" onclick="show('home')">← back</button>
+    <div class="game-header">
+      <div class="kicker">Game Eight</div>
+      <h2>Mr. White</h2>
+      <p>group game · pass the phone</p>
+    </div>
+    <div id="mw-game"></div>
+  </div>
+
 </div>
 
 <script>
@@ -542,6 +561,7 @@ function show(id) {
   if (id === 'wyr') initWYR();
   if (id === 'memory') resetMemory();
   if (id === 'us') initUs();
+  if (id === 'mrwhite') initMW();
   if (id === 'td') resetTD();
 }
 
@@ -563,6 +583,69 @@ const triviaQs = [
   { q: "Which is the longest river?", opts: ["Amazon", "Nile", "Yangtze", "Mississippi"], a: 1 },
   { q: "Who directed Inception?", opts: ["Spielberg", "Nolan", "Scorsese", "Fincher"], a: 1 },
   { q: "What gas do plants absorb?", opts: ["Oxygen", "Nitrogen", "CO₂", "Hydrogen"], a: 2 },
+  { q: "Which element has the symbol Au?", opts: ["Silver", "Aluminum", "Gold", "Argon"], a: 2 },
+  { q: "How many strings does a standard guitar have?", opts: ["4", "5", "6", "7"], a: 2 },
+  { q: "What's the tallest mountain in the world?", opts: ["K2", "Everest", "Kangchenjunga", "Makalu"], a: 1 },
+  { q: "Which country has the most time zones?", opts: ["Russia", "USA", "China", "France"], a: 3 },
+  { q: "What's the currency of Japan?", opts: ["Won", "Yuan", "Yen", "Ringgit"], a: 2 },
+  { q: "Who composed The Four Seasons?", opts: ["Mozart", "Vivaldi", "Bach", "Beethoven"], a: 1 },
+  { q: "What's the rarest blood type?", opts: ["O-", "AB+", "AB-", "B-"], a: 2 },
+  { q: "Which planet is known as the Red Planet?", opts: ["Venus", "Mars", "Jupiter", "Mercury"], a: 1 },
+  { q: "How many colors are in a rainbow?", opts: ["5", "6", "7", "8"], a: 2 },
+  { q: "What's the largest mammal?", opts: ["Elephant", "Blue whale", "Giraffe", "Polar bear"], a: 1 },
+  { q: "Who wrote Hamlet?", opts: ["Dickens", "Shakespeare", "Chaucer", "Milton"], a: 1 },
+  { q: "What year did WWII end?", opts: ["1943", "1944", "1945", "1946"], a: 2 },
+  { q: "Which is the smallest planet?", opts: ["Mars", "Mercury", "Venus", "Pluto"], a: 1 },
+  { q: "What's the main language of Brazil?", opts: ["Spanish", "Portuguese", "French", "English"], a: 1 },
+  { q: "How many players on a soccer team?", opts: ["9", "10", "11", "12"], a: 2 },
+  { q: "What's the chemical symbol for water?", opts: ["HO", "H2O", "H2O2", "OH"], a: 1 },
+  { q: "Who invented the telephone?", opts: ["Edison", "Bell", "Tesla", "Marconi"], a: 1 },
+  { q: "What's the capital of Canada?", opts: ["Toronto", "Vancouver", "Ottawa", "Montreal"], a: 2 },
+  { q: "Which ocean is the smallest?", opts: ["Indian", "Arctic", "Atlantic", "Southern"], a: 1 },
+  { q: "How many legs does a spider have?", opts: ["6", "8", "10", "12"], a: 1 },
+  { q: "What's the largest desert?", opts: ["Sahara", "Gobi", "Antarctic", "Arabian"], a: 2 },
+  { q: "Who painted the Mona Lisa?", opts: ["Michelangelo", "Da Vinci", "Raphael", "Donatello"], a: 1 },
+  { q: "What's the speed of light (km/s)?", opts: ["150,000", "200,000", "300,000", "450,000"], a: 2 },
+  { q: "Which country is home to the kangaroo?", opts: ["New Zealand", "Australia", "South Africa", "Brazil"], a: 1 },
+  { q: "How many continents are there?", opts: ["5", "6", "7", "8"], a: 2 },
+  { q: "What's the largest country by area?", opts: ["China", "USA", "Canada", "Russia"], a: 3 },
+  { q: "Who was the first person on the moon?", opts: ["Aldrin", "Armstrong", "Gagarin", "Glenn"], a: 1 },
+  { q: "What's the tallest building in the world?", opts: ["Burj Khalifa", "Shanghai Tower", "Merdeka 118", "Taipei 101"], a: 0 },
+  { q: "Which vitamin does the sun provide?", opts: ["A", "B12", "C", "D"], a: 3 },
+  { q: "What's the capital of Spain?", opts: ["Barcelona", "Madrid", "Seville", "Valencia"], a: 1 },
+  { q: "How many sides does a hexagon have?", opts: ["5", "6", "7", "8"], a: 1 },
+  { q: "What's the most spoken language in India?", opts: ["English", "Hindi", "Bengali", "Tamil"], a: 1 },
+  { q: "Who wrote 1984?", opts: ["Huxley", "Orwell", "Bradbury", "Vonnegut"], a: 1 },
+  { q: "What's the largest organ in the human body?", opts: ["Liver", "Brain", "Skin", "Lungs"], a: 2 },
+  { q: "Which bird can't fly?", opts: ["Penguin", "Eagle", "Parrot", "Owl"], a: 0 },
+  { q: "What's the freezing point of water in Fahrenheit?", opts: ["0°", "32°", "100°", "212°"], a: 1 },
+  { q: "Who discovered penicillin?", opts: ["Pasteur", "Curie", "Fleming", "Darwin"], a: 2 },
+  { q: "What's the national sport of Japan?", opts: ["Karate", "Sumo", "Judo", "Kendo"], a: 1 },
+  { q: "Which metal is liquid at room temperature?", opts: ["Lead", "Mercury", "Zinc", "Tin"], a: 1 },
+  { q: "What year did India gain independence?", opts: ["1945", "1947", "1950", "1952"], a: 1 },
+  { q: "Who founded Microsoft?", opts: ["Jobs", "Gates", "Musk", "Zuckerberg"], a: 1 },
+  { q: "What's the largest island in the world?", opts: ["Australia", "Greenland", "Madagascar", "Borneo"], a: 1 },
+  { q: "How many teeth does an adult human have?", opts: ["28", "30", "32", "34"], a: 2 },
+  { q: "What's the main ingredient in sushi?", opts: ["Noodles", "Rice", "Seaweed", "Fish"], a: 1 },
+  { q: "Which gas do we breathe in?", opts: ["CO₂", "Oxygen", "Nitrogen", "Helium"], a: 1 },
+  { q: "What's the capital of Egypt?", opts: ["Alexandria", "Cairo", "Giza", "Luxor"], a: 1 },
+  { q: "Who wrote Romeo and Juliet?", opts: ["Marlowe", "Shakespeare", "Jonson", "Webster"], a: 1 },
+  { q: "What animal is known as the king of the jungle?", opts: ["Tiger", "Lion", "Leopard", "Elephant"], a: 1 },
+  { q: "How many minutes in a full day?", opts: ["1200", "1440", "1600", "1800"], a: 1 },
+  { q: "What's the main language in Argentina?", opts: ["Portuguese", "Spanish", "Italian", "French"], a: 1 },
+  { q: "Which sea is the saltiest?", opts: ["Red Sea", "Dead Sea", "Caspian", "Black Sea"], a: 1 },
+  { q: "What year did the Berlin Wall fall?", opts: ["1987", "1989", "1991", "1993"], a: 1 },
+  { q: "How many players on a basketball team on court?", opts: ["4", "5", "6", "7"], a: 1 },
+  { q: "Which country gifted the Statue of Liberty?", opts: ["UK", "France", "Spain", "Italy"], a: 1 },
+  { q: "What's the smallest bone in the body?", opts: ["Stapes", "Femur", "Rib", "Tibia"], a: 0 },
+  { q: "Who painted the Sistine Chapel ceiling?", opts: ["Da Vinci", "Michelangelo", "Raphael", "Titian"], a: 1 },
+  { q: "What's the main ingredient in bread?", opts: ["Rice", "Corn", "Flour", "Oats"], a: 2 },
+  { q: "Which planet is closest to the sun?", opts: ["Venus", "Mercury", "Earth", "Mars"], a: 1 },
+  { q: "What's the longest bone in the body?", opts: ["Tibia", "Fibula", "Femur", "Humerus"], a: 2 },
+  { q: "How many zeros in a million?", opts: ["5", "6", "7", "8"], a: 1 },
+  { q: "What's the capital of Thailand?", opts: ["Hanoi", "Bangkok", "Jakarta", "Manila"], a: 1 },
+  { q: "Who wrote The Great Gatsby?", opts: ["Hemingway", "Fitzgerald", "Steinbeck", "Faulkner"], a: 1 },
+  { q: "What's the fastest land animal?", opts: ["Lion", "Cheetah", "Horse", "Greyhound"], a: 1 },
 ];
 let tState = { player: null, idx: 0, score: 0, qs: [], scores: { jeet: 0, anvi: 0 } };
 
@@ -651,6 +734,34 @@ const anviQs = [
   { q: "Dream date night?", opts: ["Fancy dinner", "Stargazing", "Concert", "Cooking together"] },
   { q: "Her go-to dessert?", opts: ["Chocolate cake", "Ice cream", "Tiramisu", "Cheesecake"] },
   { q: "Favorite season?", opts: ["Spring", "Summer", "Fall", "Winter"] },
+  { q: "Dream shopping spree?", opts: ["Sephora", "Zara", "A luxury boutique", "A cute thrift store"] },
+  { q: "Her ideal skincare step?", opts: ["Serum", "Moisturizer", "Sunscreen", "Sheet mask"] },
+  { q: "Perfume vibe?", opts: ["Floral", "Sweet & vanilla", "Fresh & citrusy", "Musky & warm"] },
+  { q: "Favorite flower?", opts: ["Rose", "Peony", "Tulip", "Sunflower"] },
+  { q: "Her happy place?", opts: ["Café with a book", "Beach at sunset", "Cozy bed", "Mountain view"] },
+  { q: "Favorite type of jewelry?", opts: ["Dainty gold", "Statement silver", "Pearls", "Colorful stones"] },
+  { q: "Go-to comfort food?", opts: ["Maggi", "Dal chawal", "Pizza", "Ice cream"] },
+  { q: "Ideal birthday celebration?", opts: ["Fancy dinner", "Weekend trip", "Small gathering", "Big party"] },
+  { q: "Favorite movie genre?", opts: ["Rom-com", "Thriller", "Drama", "Animated"] },
+  { q: "Dream wedding location?", opts: ["Beach", "Garden", "Palace", "Intimate at home"] },
+  { q: "Favorite color palette?", opts: ["Warm neutrals", "Soft pinks", "Earthy greens", "Bold jewel tones"] },
+  { q: "Her guilty pleasure?", opts: ["Reality TV", "Online shopping", "Sweets", "Celeb gossip"] },
+  { q: "Ideal workout?", opts: ["Yoga", "Pilates", "Dance", "Walking"] },
+  { q: "Favorite drink?", opts: ["Mocktail", "Wine", "Fresh juice", "Boba tea"] },
+  { q: "Dream car?", opts: ["Mini Cooper", "Range Rover", "Tesla", "Classic convertible"] },
+  { q: "Ideal pet besides a dog?", opts: ["Cat", "Bunny", "Fish", "Bird"] },
+  { q: "Favorite room in a house?", opts: ["Bedroom", "Kitchen", "Living room", "Bathroom"] },
+  { q: "Dream career if money didn't matter?", opts: ["Fashion designer", "Travel blogger", "Chef", "Artist"] },
+  { q: "Favorite aesthetic on Pinterest?", opts: ["Clean girl", "Old money", "Coquette", "Coastal"] },
+  { q: "Which app does she use most?", opts: ["Instagram", "Pinterest", "WhatsApp", "Spotify"] },
+  { q: "Her favorite holiday?", opts: ["Diwali", "Christmas", "Birthday", "New Year"] },
+  { q: "Ideal gift from you?", opts: ["Jewelry", "A handwritten letter", "An experience", "Something handmade"] },
+  { q: "Favorite thing to do together?", opts: ["Long talks", "Watching shows", "Going out", "Doing nothing"] },
+  { q: "Her biggest ick?", opts: ["Being late", "Bad hygiene", "Rudeness", "Cheapness"] },
+  { q: "Favorite childhood snack?", opts: ["Kurkure", "Lays", "Dairy Milk", "Maggi"] },
+  { q: "Dream concert?", opts: ["Taylor Swift", "Coldplay", "Arijit Singh", "The Weeknd"] },
+  { q: "Favorite way to relax?", opts: ["Hot shower", "Face mask", "Nap", "Scrolling in bed"] },
+  { q: "Her go-to emoji?", opts: ["♡", "🥺", "😭", "✨"] },
 ];
 const jeetQs = [
   { q: "Jeet's favorite tennis player?", opts: ["Federer", "Nadal", "Djokovic", "Alcaraz"] },
@@ -665,6 +776,34 @@ const jeetQs = [
   { q: "Ideal vacation?", opts: ["Tokyo", "Swiss Alps", "Goa beach", "NYC"] },
   { q: "Favorite sport to watch?", opts: ["Tennis", "Cricket", "F1", "Basketball"] },
   { q: "Dream dinner guest?", opts: ["Einstein", "Federer", "Yann LeCun", "A grandparent"] },
+  { q: "Favorite tech company?", opts: ["Google", "Apple", "Anthropic", "OpenAI"] },
+  { q: "Go-to casual outfit?", opts: ["Hoodie & jeans", "T-shirt & shorts", "Polo & chinos", "Tracksuit"] },
+  { q: "Favorite breakfast?", opts: ["Paratha", "Eggs & toast", "Cereal", "Poha"] },
+  { q: "Ideal study spot?", opts: ["Library", "Coffee shop", "Bedroom", "Park"] },
+  { q: "Favorite board/card game?", opts: ["Chess", "Poker", "Catan", "Monopoly"] },
+  { q: "Dream house location?", opts: ["Seattle", "Bay Area", "Mumbai", "Switzerland"] },
+  { q: "Favorite late-night activity?", opts: ["Coding", "Gaming", "Reading", "YouTube"] },
+  { q: "Pet preference besides a dog?", opts: ["Cat", "Fish", "None", "Parrot"] },
+  { q: "Favorite school subject growing up?", opts: ["Math", "Physics", "CS", "History"] },
+  { q: "Dream job if not at Google?", opts: ["Startup founder", "Researcher", "Quant trader", "Professor"] },
+  { q: "Favorite movie genre?", opts: ["Sci-fi", "Thriller", "Comedy", "Action"] },
+  { q: "Ideal birthday?", opts: ["Small dinner", "Trip away", "With family", "Quiet at home"] },
+  { q: "Go-to takeout?", opts: ["Indian", "Chinese", "Mexican", "Thai"] },
+  { q: "Favorite YouTube rabbit hole?", opts: ["Tech reviews", "Sports highlights", "Math videos", "Vlogs"] },
+  { q: "Dream gadget?", opts: ["New MacBook", "Gaming PC", "Vision Pro", "Mechanical keyboard"] },
+  { q: "Favorite childhood game?", opts: ["Cricket", "Chess", "Video games", "Football"] },
+  { q: "His biggest ick?", opts: ["Disorganization", "Being late", "Rudeness", "Loud chewing"] },
+  { q: "Favorite way to unwind?", opts: ["Walk outside", "Watch a match", "Read", "Music"] },
+  { q: "Dream travel buddy (besides anvi)?", opts: ["Best friend", "Sibling", "Solo", "Parent"] },
+  { q: "Favorite fruit?", opts: ["Mango", "Apple", "Banana", "Grapes"] },
+  { q: "Preferred workout?", opts: ["Gym", "Running", "Tennis", "None honestly"] },
+  { q: "Favorite drink?", opts: ["Chai", "Coffee", "Water", "Cold coffee"] },
+  { q: "His comfort show?", opts: ["Suits", "Brooklyn 99", "Silicon Valley", "The Office"] },
+  { q: "Dream skill to learn?", opts: ["Piano", "New language", "Cooking", "Drawing"] },
+  { q: "Favorite number?", opts: ["7", "3", "13", "42"] },
+  { q: "Ideal first date spot?", opts: ["Coffee shop", "Dinner", "Walk in a park", "Bookstore"] },
+  { q: "Favorite math topic?", opts: ["Number theory", "Linear algebra", "Calculus", "Combinatorics"] },
+  { q: "Go-to emoji?", opts: ["😭", "💀", "🫡", "♡"] },
 ];
 
 function initGuess(who) {
@@ -733,6 +872,41 @@ const wyrQs = [
   ["have a pet dragon", "have a pet unicorn"],
   ["always 10 min early", "always 10 min late but with a great excuse"],
   ["vacation in Italy every year", "a new country every year"],
+  ["be famous but broke", "rich but unknown"],
+  ["have perfect memory", "have perfect intuition"],
+  ["live without music", "live without movies"],
+  ["always know when someone's lying", "always get away with lies"],
+  ["have unlimited coffee for life", "unlimited dessert for life"],
+  ["time travel to the past", "time travel to the future"],
+  ["be the smartest person alive", "the funniest person alive"],
+  ["lose all your photos", "lose all your texts"],
+  ["live in a city forever", "live in the countryside forever"],
+  ["have a personal chef", "a personal driver"],
+  ["only wear pajamas forever", "only wear formal clothes forever"],
+  ["give up your phone for a year", "give up the internet for a month"],
+  ["be able to teleport", "be able to fly"],
+  ["have no taste buds", "be color blind"],
+  ["never use social media again", "never watch TV/movies again"],
+  ["get paid to sleep", "get paid to travel"],
+  ["speak to animals", "speak every human language"],
+  ["have a photographic memory", "never feel tired"],
+  ["live in a floating house", "live in an underwater house"],
+  ["know every song ever written", "have written one song everyone loves"],
+  ["be best friends with a celebrity", "be a minor celebrity yourself"],
+  ["have curly hair forever", "have straight hair forever"],
+  ["win a gold medal", "win a Nobel prize"],
+  ["explore space", "explore the deep ocean"],
+  ["have a cute cottage in the woods", "a penthouse in the city"],
+  ["never feel embarrassed again", "never feel nervous again"],
+  ["be stuck on a beach for a year", "be stuck in a mansion for a year"],
+  ["eat your favorite meal every day", "never eat the same meal twice"],
+  ["be able to pause time", "be able to rewind 10 seconds"],
+  ["have a Netflix show made about us", "have a book written about us"],
+  ["forget your first kiss", "forget your last vacation"],
+  ["always have messy hair", "always have mismatched socks"],
+  ["live 100 healthy years", "live 150 average years"],
+  ["be able to change your appearance", "change your voice"],
+  ["have a perfect partner but lose them in 5 years", "have an okay partner forever"],
 ];
 function initWYR() {
   const q = wyrQs[Math.floor(Math.random() * wyrQs.length)];
@@ -762,6 +936,34 @@ const truths = [
   "what's something you lied about to impress me?",
   "what's your biggest fear about the future?",
   "what's a compliment you've never said to me?",
+  "what's the first thing you noticed about me?",
+  "what's something you were too shy to tell me early on?",
+  "what's your favorite physical feature of mine?",
+  "what's a habit of mine you find adorable?",
+  "what's the cheesiest thing you've done for love?",
+  "what's one thing you want to try with me?",
+  "what's your dream for us in 5 years?",
+  "what made you fall for me?",
+  "what's a song that reminds you of me?",
+  "what's one thing you wish I knew about you?",
+  "what's the biggest risk you've taken for us?",
+  "what's the best thing about being with me?",
+  "what's something you miss about the early days?",
+  "what's a memory you wish we could relive?",
+  "what's the most thoughtful thing I've done for you?",
+  "what do you think about when you can't sleep?",
+  "what's a small thing that made you smile today?",
+  "what's your favorite nickname I've called you?",
+  "what's something you've kept from me that's harmless?",
+  "what's your honest opinion of my friends?",
+  "when did you last cry, and why?",
+  "what's your biggest insecurity?",
+  "what's a goal you haven't told anyone?",
+  "what would you do with one free day, alone?",
+  "what's the last lie you told?",
+  "who was your first crush?",
+  "what's your most irrational fear?",
+  "what's a guilty pleasure you won't admit?",
 ];
 const dares = [
   "send a cute selfie to the last person you texted",
@@ -776,6 +978,72 @@ const dares = [
   "show me your most recent search history",
   "tell the server it's our anniversary (even if not)",
   "give me a genuine 30-second compliment",
+  "call someone and say i love you, then hang up",
+  "let me read the last text you sent",
+  "do 10 pushups right here",
+  "say something embarrassing loud enough for the next table",
+  "let me take an unflattering photo of you",
+  "write a 4-line poem about me on a napkin",
+  "swap phones for 2 minutes",
+  "pretend to propose to me, full drama",
+  "let me style your hair right now",
+  "tell me your most recent crush that wasn't me",
+  "do your best celebrity impression",
+  "eat something off my plate without asking",
+  "send a voice note saying 'marry me' to someone in your contacts",
+  "let me post anything from your camera roll",
+  "sing 'happy birthday' to the waiter",
+  "say 'i love you' in 5 different languages",
+  "do the worst dance move you know",
+  "tell a dad joke out loud",
+  "let me decide your haircut next time",
+  "whisper a secret in my ear",
+  "do a dramatic reading of the menu",
+  "swap one ring/accessory with me for the rest of the date",
+  "let me pick your next outfit for a day",
+  "tell me the nicest thing anyone's said about me",
+];
+const usQs = [
+  "what should we name our first pet?",
+  "beach vacation or city vacation?",
+  "who's the better cook between us?",
+  "what's our song?",
+  "pizza or pasta for our last meal?",
+  "morning person or night owl (of the two of us)?",
+  "who said 'i love you' first?",
+  "favorite memory from this year together?",
+  "dream city to live in together?",
+  "which one of us is funnier?",
+  "what's the most annoying habit of the other?",
+  "who would win in an argument usually?",
+  "who's more likely to cry at a movie?",
+  "who's the bigger foodie?",
+  "who apologizes first after a fight?",
+  "favorite place we've been together?",
+  "who's the better driver?",
+  "who takes longer to get ready?",
+  "what's our go-to takeout?",
+  "who falls asleep faster?",
+  "who's more organized?",
+  "what's a small thing we always fight about?",
+  "who's the better gift-giver?",
+  "who texts more?",
+  "who's more romantic?",
+  "what's our inside joke right now?",
+  "who would survive a zombie apocalypse better?",
+  "who's more competitive?",
+  "what's the best date we've ever had?",
+  "who overpacks more?",
+  "who's more of a planner?",
+  "first country we should visit together?",
+  "who's the messier one?",
+  "who's better at keeping secrets?",
+  "favorite thing to do on a lazy day together?",
+  "who laughs the loudest?",
+  "who's the bigger overthinker?",
+  "best meal we've shared?",
+  "who would win in a dance-off?",
+  "what would we name a future restaurant together?",
 ];
 let tdMode = null;
 function resetTD() {
@@ -846,20 +1114,6 @@ function flipMem(c) {
 }
 
 // ---------- US (Do We Agree) ----------
-const usQs = [
-  "what should we name our first pet?",
-  "beach vacation or city vacation?",
-  "who's the better cook between us?",
-  "what's our song?",
-  "pizza or pasta for our last meal?",
-  "morning person or night owl (of the two of us)?",
-  "who said 'i love you' first?",
-  "favorite memory from this year together?",
-  "dream city to live in together?",
-  "which one of us is funnier?",
-  "what's the most annoying habit of the other?",
-  "who would win in an argument usually?",
-];
 function initUs() {
   const q = usQs[Math.floor(Math.random() * usQs.length)];
   const c = document.getElementById('us-game');
@@ -876,6 +1130,179 @@ function initUs() {
     </div>
   `;
 }
+
+// ---------- MR WHITE ----------
+// civilians get the secret word, undercover gets a similar word, mr white gets nothing
+const mwWordPairs = [
+  ["Apple", "Pear"], ["Coffee", "Tea"], ["Dog", "Wolf"], ["Beach", "Desert"],
+  ["Pizza", "Calzone"], ["Sun", "Moon"], ["Guitar", "Violin"], ["Book", "Magazine"],
+  ["Winter", "Autumn"], ["Ocean", "Lake"], ["Car", "Motorcycle"], ["Piano", "Harp"],
+  ["Cat", "Tiger"], ["Bread", "Cake"], ["Rain", "Snow"], ["Chair", "Bench"],
+  ["River", "Stream"], ["Phone", "Laptop"], ["Shoe", "Boot"], ["Milk", "Cream"],
+  ["Train", "Tram"], ["Rose", "Tulip"], ["Star", "Planet"], ["Pen", "Pencil"],
+  ["Shirt", "Sweater"], ["Door", "Window"], ["Soup", "Stew"], ["Knife", "Sword"],
+  ["Mountain", "Hill"], ["Egg", "Cheese"], ["Bus", "Van"], ["Socks", "Gloves"],
+  ["Camera", "Binoculars"], ["Painting", "Sculpture"], ["Swim", "Dive"], ["Juice", "Soda"],
+  ["Plane", "Helicopter"], ["Cookie", "Brownie"], ["Jacket", "Cardigan"], ["Soccer", "Rugby"],
+  ["Tennis", "Badminton"], ["Butter", "Margarine"], ["Hotel", "Hostel"], ["Forest", "Jungle"],
+  ["Basketball", "Volleyball"], ["Wine", "Champagne"], ["Chocolate", "Caramel"], ["Ring", "Bracelet"],
+  ["Laptop", "Tablet"], ["Movie", "TV show"], ["Pasta", "Noodles"], ["Lemon", "Lime"],
+];
+
+let mwState = {};
+function initMW() {
+  mwState = { phase: 'setup', numPlayers: 4, hasUndercover: true, names: [], roles: [], currentReveal: 0, word: null, undercoverWord: null };
+  renderMW();
+}
+function renderMW() {
+  const c = document.getElementById('mw-game');
+  if (mwState.phase === 'setup') {
+    c.innerHTML = `
+      <div class="q-card">
+        <div class="q-counter">How to Play</div>
+        <div style="font-size:16px;line-height:1.5;color:var(--ink);">
+          Everyone gets a secret word — except <em>Mr. White</em>, who gets nothing. One player might be the <em>Undercover</em> with a similar but different word. Take turns describing your word in one phrase without saying it. Then vote out who you think is Mr. White. Mr. White wins if they guess the real word after being caught.
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-counter">Setup</div>
+        <div style="text-align:center;font-family:'Fraunces',serif;font-style:italic;font-size:18px;margin-bottom:12px;">
+          players: <span id="mw-count" style="font-size:28px;color:var(--wine);">${mwState.numPlayers}</span>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;margin-bottom:16px;">
+          <button class="player-btn" style="flex:0 0 auto;padding:10px 20px;" onclick="mwAdjust(-1)">−</button>
+          <button class="player-btn" style="flex:0 0 auto;padding:10px 20px;" onclick="mwAdjust(1)">+</button>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:14px;">
+          <button class="player-btn ${mwState.hasUndercover ? 'active' : ''}" onclick="mwToggleU(true)">with undercover</button>
+          <button class="player-btn ${!mwState.hasUndercover ? 'active' : ''}" onclick="mwToggleU(false)">just mr. white</button>
+        </div>
+        <div id="mw-names"></div>
+      </div>
+      <button class="primary-btn" onclick="mwStartNames()">enter names</button>
+    `;
+  } else if (mwState.phase === 'names') {
+    let inputs = '';
+    for (let i = 0; i < mwState.numPlayers; i++) {
+      inputs += `<input id="mw-name-${i}" placeholder="player ${i + 1}" value="${mwState.names[i] || ''}" style="width:100%;padding:12px 16px;margin-bottom:8px;border:1.5px solid var(--rose);border-radius:12px;background:var(--cream);font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--ink);outline:none;"/>`;
+    }
+    c.innerHTML = `
+      <div class="q-card">
+        <div class="q-counter">Names</div>
+        ${inputs}
+      </div>
+      <button class="primary-btn" onclick="mwBeginReveal()">start game</button>
+    `;
+  } else if (mwState.phase === 'reveal') {
+    const i = mwState.currentReveal;
+    const name = mwState.names[i];
+    c.innerHTML = `
+      <div class="q-card">
+        <div class="q-counter">Pass the phone to</div>
+        <div class="q-text"><em>${name}</em></div>
+        <div style="text-align:center;font-style:italic;color:var(--wine);opacity:0.7;">tap to see your word (look away others!)</div>
+      </div>
+      <button class="primary-btn" onclick="mwShowWord()">tap to reveal</button>
+    `;
+  } else if (mwState.phase === 'showword') {
+    const i = mwState.currentReveal;
+    const role = mwState.roles[i];
+    let wordDisplay;
+    if (role === 'civilian') wordDisplay = mwState.word;
+    else if (role === 'undercover') wordDisplay = mwState.undercoverWord;
+    else wordDisplay = '( you are Mr. White )';
+    c.innerHTML = `
+      <div class="q-card">
+        <div class="q-counter">${mwState.names[i]}, your word is</div>
+        <div class="q-text" style="font-size:34px;color:var(--wine);"><em>${wordDisplay}</em></div>
+        <div style="text-align:center;font-style:italic;color:var(--ink);opacity:0.6;font-size:15px;margin-top:10px;">
+          ${role === 'mrwhite' ? 'blend in. figure out the word. fake it.' : 'describe it without saying it'}
+        </div>
+      </div>
+      <button class="primary-btn" onclick="mwNextPlayer()">got it, next player</button>
+    `;
+  } else if (mwState.phase === 'play') {
+    c.innerHTML = `
+      <div class="q-card">
+        <div class="q-counter">Everyone has their word</div>
+        <div class="q-text">Take turns describing<br>in <em>one phrase</em></div>
+        <div style="text-align:center;font-style:italic;color:var(--wine);opacity:0.8;margin-top:14px;font-size:16px;">
+          go in order, one sentence each.<br>then discuss and vote.
+        </div>
+      </div>
+      <button class="primary-btn" onclick="mwReveal()" style="margin-bottom:10px;">reveal roles</button>
+      <button class="primary-btn" onclick="initMW()" style="background:var(--cream);color:var(--wine);border:1.5px solid var(--rose);">new round</button>
+    `;
+  } else if (mwState.phase === 'final') {
+    let list = '';
+    mwState.names.forEach((n, i) => {
+      const role = mwState.roles[i];
+      const label = role === 'civilian' ? 'Civilian' : role === 'undercover' ? 'Undercover' : 'Mr. White';
+      const color = role === 'civilian' ? 'var(--sage)' : role === 'undercover' ? 'var(--gold)' : 'var(--wine)';
+      list += `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(122,40,56,0.1);">
+        <span style="font-family:'Fraunces',serif;font-style:italic;font-size:18px;">${n}</span>
+        <span style="color:${color};font-weight:500;">${label}</span>
+      </div>`;
+    });
+    c.innerHTML = `
+      <div class="q-card">
+        <div class="q-counter">The Reveal</div>
+        <div style="text-align:center;margin:10px 0 16px;">
+          <div style="font-style:italic;color:var(--wine);font-size:15px;">the secret word was</div>
+          <div style="font-family:'Fraunces',serif;font-size:32px;color:var(--wine);font-style:italic;"><em>${mwState.word}</em></div>
+          ${mwState.hasUndercover ? `<div style="font-style:italic;color:var(--gold);font-size:14px;margin-top:6px;">undercover had: ${mwState.undercoverWord}</div>` : ''}
+        </div>
+        ${list}
+      </div>
+      <button class="primary-btn" onclick="initMW()">new round</button>
+    `;
+  }
+}
+function mwAdjust(d) {
+  mwState.numPlayers = Math.max(3, Math.min(10, mwState.numPlayers + d));
+  renderMW();
+}
+function mwToggleU(v) { mwState.hasUndercover = v; renderMW(); }
+function mwStartNames() { mwState.phase = 'names'; renderMW(); }
+function mwBeginReveal() {
+  const names = [];
+  for (let i = 0; i < mwState.numPlayers; i++) {
+    const v = document.getElementById(`mw-name-${i}`).value.trim();
+    names.push(v || `Player ${i + 1}`);
+  }
+  mwState.names = names;
+  // assign roles
+  const pair = mwWordPairs[Math.floor(Math.random() * mwWordPairs.length)];
+  // randomize which of the pair is "main"
+  const flip = Math.random() < 0.5;
+  mwState.word = flip ? pair[0] : pair[1];
+  mwState.undercoverWord = flip ? pair[1] : pair[0];
+  const n = mwState.numPlayers;
+  const roles = new Array(n).fill('civilian');
+  // always 1 Mr White
+  const mwIdx = Math.floor(Math.random() * n);
+  roles[mwIdx] = 'mrwhite';
+  if (mwState.hasUndercover && n >= 4) {
+    let uIdx;
+    do { uIdx = Math.floor(Math.random() * n); } while (uIdx === mwIdx);
+    roles[uIdx] = 'undercover';
+  }
+  mwState.roles = roles;
+  mwState.currentReveal = 0;
+  mwState.phase = 'reveal';
+  renderMW();
+}
+function mwShowWord() { mwState.phase = 'showword'; renderMW(); }
+function mwNextPlayer() {
+  mwState.currentReveal++;
+  if (mwState.currentReveal >= mwState.numPlayers) {
+    mwState.phase = 'play';
+  } else {
+    mwState.phase = 'reveal';
+  }
+  renderMW();
+}
+function mwReveal() { mwState.phase = 'final'; renderMW(); }
 </script>
 </body>
 </html>
